@@ -7,7 +7,7 @@ class ListviewExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      children: List.generate(100, (context) {
+      children: List.generate(100, (index) {
         return Container(
           height: 100,
           width: 100,

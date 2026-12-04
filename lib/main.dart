@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smart_todo/custom_gridview.dart';
+import 'package:smart_todo/custom_gridview_builder.dart';
 import 'package:smart_todo/custom_listview_builder.dart';
 import 'package:smart_todo/custom_listview_seperated.dart';
 import 'package:smart_todo/listview_example.dart';
@@ -24,8 +25,15 @@ class MyFirstApp extends StatelessWidget {
           // leading: Icon(Icons.menu),
         ),
         // body: ListviewExample(),
-        // body: CustomListviewSeperated(),
-        body: CustomGridview(),
+        body: Column(
+          children: [
+            Text(
+              "Todo List", textAlign: TextAlign.center,
+            ),
+            Expanded(child: CustomListviewBuilder()),
+          ],
+        ),
+        // body: CustomGridview(),
         floatingActionButton: FloatingActionButton(onPressed: () {}, child: Icon(Icons.qr_code), shape: CircleBorder()),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         bottomNavigationBar: BottomAppBar(
