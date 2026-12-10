@@ -36,3 +36,8 @@ linter:
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
+
+
+formatter:
+  page_width: 60            # match what the projector actually shows
+  trailing_commas: preserve # a trailing comma keeps the code split across lines
