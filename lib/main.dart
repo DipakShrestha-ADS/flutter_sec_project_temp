@@ -1,78 +1,60 @@
 import 'package:flutter/material.dart';
-import 'package:smart_todo/custom_gridview.dart';
-import 'package:smart_todo/custom_gridview_builder.dart';
-import 'package:smart_todo/custom_listview_builder.dart';
-import 'package:smart_todo/custom_listview_seperated.dart';
-import 'package:smart_todo/listview_example.dart';
 
-void main(List<String> args) {
-  runApp(MyFirstApp());
+void main() {
+  runApp(MyApp());
 }
 
-class MyFirstApp extends StatelessWidget {
-  const MyFirstApp({super.key});
+class MyApp extends StatelessWidget {
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // root widget
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        extendBody: true,
         appBar: AppBar(
-          backgroundColor: Colors.teal,
-          title: Text("Smart Todo"),
-          // leading: Icon(Icons.menu),
-        ),
-        // body: ListviewExample(),
-        body: Column(
-          children: [
-            Text(
-              "Todo List", textAlign: TextAlign.center,
+          centerTitle: false,
+          title: Text(
+            "My First App",
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.indigo,
+          // right side of the appbar
+          actions: [
+            Text("Hello Sir,",
+              style: TextStyle(color: Colors.white),
             ),
-            Expanded(child: CustomListviewBuilder()),
+            IconButton(
+              onPressed: (){},
+              icon: Icon(Icons.logout, color: Colors.red,),
+            ),
           ],
-        ),
-        // body: CustomGridview(),
-        floatingActionButton: FloatingActionButton(onPressed: () {}, child: Icon(Icons.qr_code), shape: CircleBorder()),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        bottomNavigationBar: BottomAppBar(
-          color: Colors.teal,
-          shape: CircularNotchedRectangle(),
-          notchMargin: 10,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              IconButton(
-                onPressed: () {
-                  debugPrint("Home button Clicked");
-                },
-                icon: Icon(Icons.home, color: Colors.white),
-              ),
-              IconButton(
-                onPressed: () {
-                  debugPrint("Profile button Clicked");
-                },
-                icon: Icon(Icons.people, color: Colors.white),
-              ),
-              SizedBox(width: 20),
-              IconButton(
-                onPressed: () {
-                  debugPrint("Payment button Clicked");
-                },
-                icon: Icon(Icons.payment, color: Colors.white),
-              ),
-              IconButton(
-                onPressed: () {
-                  debugPrint("Setting button Clicked");
-                },
-                icon: Icon(Icons.settings, color: Colors.white),
-              ),
-            ],
+          leading: IconButton(
+            onPressed: (){},
+            icon: Icon(Icons.menu, color: Colors.white,),
+          ),
+          shadowColor: Colors.amber,
+          elevation: 4,
+          shape: RoundedRectangleBorder(
+            // borderRadius: BorderRadius.only(
+            //   bottomLeft: Radius.circular(20),
+            //   bottomRight: Radius.circular(20),
+            // ),
+            borderRadius: BorderRadius.circular(30),
+            side: BorderSide(
+              color: Colors.orange,
+              width: 3,
+            ),
           ),
         ),
-        drawer: Drawer(backgroundColor: Colors.yellow, child: Text("this is drawer")),
-        endDrawer: Drawer(backgroundColor: Colors.blue, child: Text("this is drawer")),
+        body: Text("This is content"),
+        floatingActionButton: FloatingActionButton(
+          onPressed: (){},
+          shape: CircleBorder(),
+          backgroundColor: Colors.indigoAccent,
+          child: Icon(Icons.add, color: Colors.white,),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       ),
     );
   }
