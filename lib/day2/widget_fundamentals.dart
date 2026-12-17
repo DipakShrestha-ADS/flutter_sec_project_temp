@@ -112,8 +112,9 @@ class WidgetFundamentals extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
+          // routing to next page
           Navigator.of(context).push(
-            MaterialPageRoute(
+            CupertinoPageRoute(
               builder: (ctx) {
                 return Day2DartLabScreen();
               },
