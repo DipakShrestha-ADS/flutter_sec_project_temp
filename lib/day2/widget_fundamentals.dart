@@ -31,6 +31,16 @@ class WidgetFundamentals extends StatelessWidget {
     );
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          tooltip: "Go Back",
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+          icon: Icon(
+            Icons.arrow_circle_left_outlined,
+            color: Colors.white,
+          ),
+        ),
         title: Text("Widget Fundamentals"),
         backgroundColor: Colors.amber,
       ),
